@@ -3,22 +3,38 @@
  */
 
 use gtk4::*;
-
 use crate::*;
+
+/**
+ * Create the generic label widget.
+ */
+fn __label(label: &str) -> Label
+{
+	Label::builder().label(label).build()
+}
 
 /**
  * Create the header and intrductory labels.
  */
 pub fn main_labels() -> (Label, Label)
 {
-	let header_label = Label::builder()
-		.label(MAIN_HEADER)
-		.css_name("font-size: 15;")
-		.build();
+	(__label(MAIN_HEADER), __label(MAIN_INTRO))
+}
 
-	let intro_label = Label::builder()
-		.label(MAIN_INTRO)
-		.build();
+/**
+ * Create the barkot entry label.
+ */
+pub fn barkot_entry_label() -> Label
+{
+	__label("Barkot No:\t")
+}
 
-	(header_label, intro_label)
+/**
+ * Create the entry labels.
+ */
+pub fn entry_labels() -> (Label, Label, Label, Label, Label, Label)
+{
+	(__label("Item Name:\t"), __label("Barkot No:\t"), 
+	 __label("Price per Item:\t"), __label("Total Item:\t"), 
+	 __label("Total Price:\t"), __label("Date:\t\t"))
 }

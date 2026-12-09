@@ -3,7 +3,6 @@
  */
 
 use gtk4::*;
-
 use crate::*;
 
 /**
@@ -11,10 +10,8 @@ use crate::*;
  */
 fn __button(label: &str, action: Option<&str>) -> Button
 {
-	let button = Button::builder()
-		.label(label)
-		.height_request(BUTTON_HEIGHT)
-		.width_request(BUTTON_WIDTH);
+	let button = Button::builder().label(label)
+		.height_request(BUTTON_HEIGHT).width_request(BUTTON_WIDTH);
 
 	match action
 	{
@@ -28,10 +25,32 @@ fn __button(label: &str, action: Option<&str>) -> Button
  */
 pub fn main_buttons() -> (Button, Button, Button, Button)
 {
-	let add_item = __button("Add Item", Some("suggested-action"));
-	let remove_item = __button("Remove Item", Some("destructive-action"));
-	let query_item = __button("Query Item", None);
-	let show_items = __button("Show Items", None);
+	(__button("Add Item", Some("suggested-action")), 
+	 __button("Delete Item", Some("destructive-action")),
+	 __button("Query Item", None),
+	 __button("Show Items", None))
+}
 
-	(add_item, remove_item, query_item, show_items)
+/**
+ * Create the 'Add Item' entry button.
+ */
+pub fn add_item_entry_button() -> Button
+{
+	__button("Add Item", Some("suggested-action"))
+}
+
+/**
+ * Create the 'Delete Item' entry button.
+ */
+pub fn delete_item_entry_button() -> Button
+{
+	__button("Delete Item", Some("suggested-action"))
+}
+
+/**
+ * Create the 'Query Item' entry button.
+ */
+pub fn query_item_entry_button() -> Button
+{
+	__button("Query Item", Some("suggested-action"))
 }
