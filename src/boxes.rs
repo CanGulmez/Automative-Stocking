@@ -12,7 +12,7 @@ fn __box(orientation: Orientation, spacing: i32, margin: i32, halign: Align) -> 
 {
 	Box::builder().orientation(orientation).spacing(spacing)
 		.margin_start(margin).margin_top(margin).margin_end(margin)
-		.margin_bottom(margin).halign(halign).build()
+		.margin_bottom(margin).halign(halign).hexpand(true).vexpand(false).build()
 }
 
 /**
@@ -23,6 +23,14 @@ pub fn main_boxes() -> (Box, Box, Box)
 	(__box(Orientation::Vertical, LABEL_SPACING, LABEL_MARGIN, Align::Center),
 	 __box(Orientation::Horizontal, BUTTON_SPACING, BUTTON_MARGIN, Align::Center),
 	 __box(Orientation::Vertical, MAIN_SPACING, MAIN_MARGIN, Align::Center))
+}
+
+/**
+ * Create the void box.
+ */
+pub fn void_box() -> Box
+{
+	Box::builder().hexpand(true).vexpand(true).height_request(VOID_BOX_MIN_HEIGHT).build()
 }
 
 /**

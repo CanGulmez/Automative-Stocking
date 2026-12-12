@@ -16,9 +16,9 @@ fn __label(label: &str) -> Label
 /**
  * Create the header and intrductory labels.
  */
-pub fn main_labels() -> (Label, Label)
+pub fn main_labels() -> (Label, Label, Label)
 {
-	(__label(MAIN_HEADER), __label(MAIN_INTRO))
+	(__label(MAIN_HEADER), __label(MAIN_DESC), __label(MAIN_TAIL))
 }
 
 /**

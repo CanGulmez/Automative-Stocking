@@ -2,19 +2,112 @@
  * Some useful utilities of the application
  */
 
-use std::*;
+use gtk4::{glib::BoxedAnyObject, *};
+use crate::*;
+use std::ptr::*;
+use rusqlite::*;
 
-pub fn _get_date() -> String
+/**
+ * Create the 'Stocking' struct from the global property values.
+ */
+pub fn stocking_from_global() -> Stocking
 {
-	let date = String::new();
+	Stocking {
+		item_name: unsafe { (*addr_of!(ITEM_NAME_VALUE)).clone() },
+		barkot: unsafe { BARKOT_VALUE },
+		price_per_item: unsafe { PRICE_PER_ITEM_VALUE },
+		total_item: unsafe { TOTAL_ITEM_VALUE },
+		total_price: unsafe { TOTAL_PRICE_VALUE },
+		date: unsafe { (*addr_of!(DATE_VALUE)).clone() }
+	}
+}
 
-	let system = time::UNIX_EPOCH;
+/**
+ * Create the 'Stocking' struct from the database.
+ */
+pub fn stocking_from_db(conn: &Connection, barkot: u32) -> Stocking
+{
+	Stocking {
+		item_name: db_get_item_name(conn, barkot),
+		barkot: barkot,
+		price_per_item: db_get_price_per_item(conn, barkot),
+		total_item: db_get_total_item(conn, barkot),
+		total_price: db_get_total_price(conn, barkot),
+		date: db_get_date(conn, barkot)
+	}
+}
 
-	let now = time::SystemTime::now();
+/**
+ * Print the item properties of global values
+ */
+pub fn item_string_from_global(s: &Stocking) -> String
+{
+	format!(
+		"Item name:\t {}\nBarkot:\t\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\ndate:\t\t {}\n",
+		s.item_name, s.barkot, s.price_per_item, s.total_item, s.total_price, s.date)
+}
 
-	let ret: time::Duration = now.duration_since(system).unwrap();
+/**
+ * Print the item properties of database
+ */
+pub fn item_string_from_db(conn: &Connection, barkot: u32) -> String
+{
+	let s = stocking_from_db(conn, barkot);
 
-	println!("{}", ret.as_secs() / (365 * 24 * 60 * 60));
+	format!(
+		"Item name:\t {}\nBarkot:\t\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\ndate:\t\t {}\n",
+		s.item_name, s.barkot, s.price_per_item, s.total_item, s.total_price, s.date)
+}
 
-	date
+/**
+ * Get the current local date.
+ */
+pub fn get_date() -> String
+{
+	let date = glib::DateTime::now_local().unwrap();
+	format!("{}-{}-{}", date.day_of_month(), date.month(), date.year())
+}
+
+/**
+ * Create the alert dialog for the informative messages.
+ */
+pub fn alert_dialog(parent: Option<&Window>, detail: &str)
+{
+	let dialog = AlertDialog::builder()
+		.modal(true).message("Info").detail(detail)
+		.buttons(["Ok"]).default_button(0).build();
+
+	dialog.show(parent);
+}
+
+/**
+ * Create the new column into the ColumnView tables. 
+ */
+pub fn add_column<F>(view: &ColumnView, title: &str, getter: F)
+	where F: Fn(&Stocking) -> String + 'static
+{
+	let factory = SignalListItemFactory::new();
+
+	factory.connect_setup(|_, item| {
+		let item = item.downcast_ref::<ListItem>().unwrap();
+		let label = Label::builder()
+			.xalign(0.0)
+			.margin_start(6).margin_end(6)
+			.margin_top(4).margin_bottom(4)
+			.build();
+		item.set_child(Some(&label));	
+	});
+
+	factory.connect_bind(move |_, item| {
+		let item = item.downcast_ref::<ListItem>().unwrap();
+		let obj = item.item().and_downcast::<BoxedAnyObject>().unwrap();
+		let label = item.child().and_downcast::<Label>().unwrap();
+		let stocking = obj.borrow::<Stocking>();
+		label.set_label(&getter(&stocking));
+	});
+
+	let column = ColumnViewColumn::new(Some(title), Some(factory));
+	column.set_resizable(true);
+	column.set_expand(true);
+	view.append_column(&column);
 }

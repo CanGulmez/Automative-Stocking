@@ -10,19 +10,8 @@ use crate::*;
  */
 pub fn item_name_callback(entry: &Entry)
 {
-	let text = entry.text().to_string();
-	let mut _item_name = "".to_string();
-
-	if text != ""
-	{
-		match text.parse::<String>()
-		{
-			Ok(value) => _item_name = value,
-			Err(_err) => ()
-		}
-	}
 	/* Mutable static accessing is UNSAFE operation. */
-	// unsafe { ITEM_NAME_VALUE = item_name.as_str(); }
+	unsafe { ITEM_NAME_VALUE = entry.text().to_string(); }
 }
 
 /**
@@ -110,17 +99,6 @@ pub fn total_price_callback(entry: &Entry)
  */
 pub fn date_callback(entry: &Entry)
 {
-	let text = entry.text().to_string();
-	let mut _date = "".to_string();
-
-	if text != ""
-	{
-		match text.parse::<String>()
-		{
-			Ok(value) => _date = value,
-			Err(_err) => ()
-		}
-	}
 	/* Mutable static accessing is UNSAFE operation. */
-	// unsafe { DATE_VALUE = date.as_str(); }	
+	unsafe { DATE_VALUE = entry.text().to_string(); }	
 }
