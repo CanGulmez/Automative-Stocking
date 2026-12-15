@@ -1,5 +1,3 @@
-use gtk4::glib::BoxedAnyObject;
-
 /**
  * The callback of the application
  */
@@ -121,12 +119,12 @@ pub fn query_item_callback(_button: &Button)
 	query_item_box.append(&query_item_button);
 
 	/* Create a new sub-window for this button. */
-	let add_item_window = Window::builder()
+	let query_item_window = Window::builder()
 		.title("Query Item in the Stock").child(&query_item_box)
 		.resizable(false).build();
 
 	/* Present the window. */
-	add_item_window.present();
+	query_item_window.present();
 }
 
 /**
@@ -142,10 +140,10 @@ pub fn show_items_callback(_button: &Button)
 	db_close(conn);
 
 	/* Create the list store and then put the item properties into there. */
-	let store = gio::ListStore::new::<BoxedAnyObject>();
+	let store = gio::ListStore::new::<glib::BoxedAnyObject>();
 	for stocking in stockings
 	{
-		store.append(&BoxedAnyObject::new(stocking));
+		store.append(&glib::BoxedAnyObject::new(stocking));
 	}
 
 	/* Create the selection area and then main column view area. */
@@ -182,14 +180,14 @@ pub fn show_items_callback(_button: &Button)
 /*************************************************************************************************/
 
 /**
- * Define the 'Add Item' entry button callback.
+ * Define the 'Add/Update Item' entry button callback.
  */
 fn add_item_entry_callback(button: &Button)
 {
 	let s = stocking_from_global(); /* get the item properties */
 	let conn = db_open(); /* open the database connection */
 	let window = button.root().and_downcast::<Window>(); /* get the  parent window */
-	let message = "The item added/updated successfully to the database which have the following prperties:";
+	let message;
 
 	/* Alert dialog if the any item property is invalid for the database. */
 	if s.item_name.is_empty() || s.barkot == 0 || s.price_per_item == 0.0 ||
@@ -203,18 +201,17 @@ fn add_item_entry_callback(button: &Button)
 		   just update the item properties... */
 		if db_is_barkot(&conn, s.barkot)
 		{
-			/* Get the current total item from the database. */
-			let current = db_get_total_item(&conn, s.barkot);
-
+			message = "The item updated in the database which have the following properties:";
 			db_set_item_name(&conn, s.item_name, s.barkot);
 			db_set_price_per_item(&conn, s.price_per_item, s.barkot);
-			db_set_total_item(&conn, s.total_item + current, s.barkot);
+			db_set_total_item(&conn, s.total_item, s.barkot);
 			db_set_total_price(&conn, s.barkot);
 			db_set_date(&conn, s.date, s.barkot);
 		}
 		/* If it is not in there, add it as a new item into the database. */
 		else
 		{
+			message = "The new item added to the database which have the following properties:";
 			db_add(&conn, s.item_name, s.barkot, s.price_per_item, s.total_item, s.date);
 		}
 		/* Put the informative item window that shows the recored item entity. */
@@ -234,7 +231,7 @@ pub fn delete_item_entry_callback(button: &Button)
 	let s = stocking_from_global() /* get the item properties */;
 	let conn = db_open(); /* open the database connection */
 	let window = button.root().and_downcast::<Window>(); /* get the parent window */
-	let message = "The item deleted successfully from the database which have the following prperties:";
+	let message = "The item deleted from the database which have the following properties:";
 
 	/* Check the existance of the barkot... */
 	if !db_is_barkot(&conn, s.barkot)
@@ -261,7 +258,7 @@ pub fn query_item_entry_callback(button: &Button)
 	let s = stocking_from_global() /* get the item properties */;
 	let conn = db_open(); /* open the database connection */
 	let window = button.root().and_downcast::<Window>(); /* get the parent window */
-	let message = "The item queried successfully from the database which have the following prperties:";
+	let message = "The item queried from the database which have the following properties:";
 
 	/* Check the existance of the barkot... */
 	if !db_is_barkot(&conn, s.barkot)

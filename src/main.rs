@@ -77,7 +77,7 @@ fn main_window(app: &Application)
 
 	/* Create the main application window. */
 	let main_window = ApplicationWindow::builder()
-		.application(app).title("Automative Stocking").child(&main_box).build();
+		.application(app).title(MAIN_HEADER).child(&main_box).build();
 
 	/* Present the main window. */
 	main_window.present();

@@ -10,9 +10,12 @@ pub const APP_ID: &str = "org.gtk_rs.AutomativeStocking";
 /* The header and introductory label contents */
 pub const MAIN_HEADER: &str = "Automative Stocking";
 pub const MAIN_DESC: &str = "
-This is the automative stocking application to consider the automative 
+This is the automative stocking application to track the automative 
 components with its features. The application will interact with the 
-SQLite database for the item records.";
+SQLite database for the item records. The user can add/update a
+new item, delete the one that is in the database, query the record
+existance and display the all recorded components in form of table
+like as in Excel's spreadsheets.";
 pub const MAIN_TAIL: &str = "\n© 2026 All rights reserved";
 
 /* Spacing and margin for boxes */

@@ -2,7 +2,7 @@
  * Some useful utilities of the application
  */
 
-use gtk4::{glib::BoxedAnyObject, *};
+use gtk4::*;
 use crate::*;
 use std::ptr::*;
 use rusqlite::*;
@@ -43,7 +43,7 @@ pub fn stocking_from_db(conn: &Connection, barkot: u32) -> Stocking
 pub fn item_string_from_global(s: &Stocking) -> String
 {
 	format!(
-		"Item name:\t {}\nBarkot:\t\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\ndate:\t\t {}\n",
+		"Item name:\t {}\nBarkot:\t\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\nDate:\t\t {}\n",
 		s.item_name, s.barkot, s.price_per_item, s.total_item, s.total_price, s.date)
 }
 
@@ -55,7 +55,7 @@ pub fn item_string_from_db(conn: &Connection, barkot: u32) -> String
 	let s = stocking_from_db(conn, barkot);
 
 	format!(
-		"Item name:\t {}\nBarkot:\t\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\ndate:\t\t {}\n",
+		"Item name:\t {}\nBarkot:\t\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\nDate:\t\t {}\n",
 		s.item_name, s.barkot, s.price_per_item, s.total_item, s.total_price, s.date)
 }
 
@@ -100,7 +100,7 @@ pub fn add_column<F>(view: &ColumnView, title: &str, getter: F)
 
 	factory.connect_bind(move |_, item| {
 		let item = item.downcast_ref::<ListItem>().unwrap();
-		let obj = item.item().and_downcast::<BoxedAnyObject>().unwrap();
+		let obj = item.item().and_downcast::<glib::BoxedAnyObject>().unwrap();
 		let label = item.child().and_downcast::<Label>().unwrap();
 		let stocking = obj.borrow::<Stocking>();
 		label.set_label(&getter(&stocking));

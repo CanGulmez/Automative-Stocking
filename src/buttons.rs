@@ -25,7 +25,7 @@ fn __button(label: &str, action: Option<&str>) -> Button
  */
 pub fn main_buttons() -> (Button, Button, Button, Button)
 {
-	(__button("Add Item", Some("suggested-action")), 
+	(__button("Add/Update Item", Some("suggested-action")), 
 	 __button("Delete Item", Some("destructive-action")),
 	 __button("Query Item", None),
 	 __button("Show Items", None))
@@ -36,7 +36,7 @@ pub fn main_buttons() -> (Button, Button, Button, Button)
  */
 pub fn add_item_entry_button() -> Button
 {
-	__button("Add Item", Some("suggested-action"))
+	__button("Add/Update Item", Some("suggested-action"))
 }
 
 /**
