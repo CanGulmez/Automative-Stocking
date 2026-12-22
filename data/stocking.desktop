@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+
+Name=Stocking
+GenericName=Automative Stocking
+Comment=An inventory management application
+
+Exec=stocking
+Icon=stocking
+
+Terminal=false
+StartupNotify=true
+
+Categories=Office;Utility;Education;
+Keywords=Inventory;Stock;Database;

@@ -1,8 +1,26 @@
 [package]
-name = "Stocking"
-version = "0.1.0"
+name = "stocking"
+version = "1.0.0"
 edition = "2024"
+authors = ["Can Gulmez <cangulmez.dev@gmail.com>"]
+license = "MIT"
+description = "Automative Stocking"
+repository = "https://github.com/CanGulmez/Automative-Stocking"
 
 [dependencies]
 gtk4 = { version = "0.11.5", features = ["v4_22"] }
 rusqlite = "0.43.0"
+
+[package.metadata.deb]
+maintainer = "Can Gulmez <cangulmez.dev@gmail.com>"
+copyright = "2026, Can Gulmez"
+license-file = ["LICENSE.txt", "0"]
+extended-description = "Automative Stocking"
+depends = "$auto"
+section = "utils"
+priority = "optional"
+assets = [
+    ["target/release/stocking", "usr/bin/stocking", "755"],
+    ["data/stocking.desktop", "usr/share/applications/stocking.desktop", "644"],
+    ["data/stocking.svg", "usr/share/icons/hicolor/scalable/apps/stocking.svg", "644"]
+]

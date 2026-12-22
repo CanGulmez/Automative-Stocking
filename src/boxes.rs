@@ -66,9 +66,9 @@ pub fn show_items_box() -> Box
 }
 
 /**
- * Create the barkot entry box.
+ * Create the barcode entry box.
  */
-pub fn barkot_entry_box() -> Box
+pub fn barcode_entry_box() -> Box
 {
 	__box(Orientation::Horizontal, ENTRY_BOX_SPACING, ENTRY_BOX_MARGIN, Align::Start)
 }

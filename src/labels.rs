@@ -22,11 +22,11 @@ pub fn main_labels() -> (Label, Label, Label)
 }
 
 /**
- * Create the barkot entry label.
+ * Create the barcode entry label.
  */
-pub fn barkot_entry_label() -> Label
+pub fn barcode_entry_label() -> Label
 {
-	__label("Barkot No:\t")
+	__label("Barcode:\t")
 }
 
 /**
@@ -34,7 +34,7 @@ pub fn barkot_entry_label() -> Label
  */
 pub fn entry_labels() -> (Label, Label, Label, Label, Label, Label)
 {
-	(__label("Item Name:\t"), __label("Barkot No:\t"), 
+	(__label("Item Name:\t"), __label("Barcode:\t"), 
 	 __label("Price per Item:\t"), __label("Total Item:\t"), 
 	 __label("Total Price:\t"), __label("Date:\t\t"))
 }

@@ -13,19 +13,19 @@ pub fn add_item_callback(_button: &Button)
 	let add_item_box = add_item_box();
 
 	/* Create the dedicated entry boxes, labels, entry itselfs, and buttons. */
-	let (item_name_box, barkot_box, price_per_item_box,
+	let (item_name_box, barcode_box, price_per_item_box,
 		 total_item_box, total_price_box, date_box) = entry_boxes();
-	let (item_name_label, barkot_label, price_per_item_label,
+	let (item_name_label, barcode_label, price_per_item_label,
 		 total_item_label, total_price_label, date_label) = entry_labels();
-	let (item_name_entry, barkot_entry, price_per_item_entry,
+	let (item_name_entry, barcode_entry, price_per_item_entry,
 		 total_item_entry, total_price_entry, date_entry) = entries();
 	let add_item_button = add_item_entry_button();
 
 	/* Place the entry labels and entry itselfs in the dedicated boxes. */
 	item_name_box.append(&item_name_label);
 	item_name_box.append(&item_name_entry);
-	barkot_box.append(&barkot_label);
-	barkot_box.append(&barkot_entry);
+	barcode_box.append(&barcode_label);
+	barcode_box.append(&barcode_entry);
 	price_per_item_box.append(&price_per_item_label);
 	price_per_item_box.append(&price_per_item_entry);
 	total_item_box.append(&total_item_label);
@@ -37,7 +37,7 @@ pub fn add_item_callback(_button: &Button)
 
 	/* Connect the entry rows and the button with the signal functions. */
 	item_name_entry.connect_changed(item_name_callback);
-	barkot_entry.connect_changed(barkot_callback);
+	barcode_entry.connect_changed(barcode_callback);
 	price_per_item_entry.connect_changed(price_per_item_callback);
 	total_item_entry.connect_changed(total_item_callback);
 	total_price_entry.connect_changed(total_price_callback);
@@ -49,7 +49,7 @@ pub fn add_item_callback(_button: &Button)
 
 	/* Put the all entry boxes into the anchestor box. */
 	add_item_box.append(&item_name_box);
-	add_item_box.append(&barkot_box);
+	add_item_box.append(&barcode_box);
 	add_item_box.append(&price_per_item_box);
 	add_item_box.append(&total_item_box);
 	// add_item_box.append(&total_price_box);
@@ -72,19 +72,19 @@ pub fn delete_item_callback(_button: &Button)
 {
 	/* Create the required all UI widgets. */
 	let delete_item_box = delete_item_box();
-	let barkot_entry = barkot_entry();
-	let barkot_entry_label = barkot_entry_label();
-	let barkot_entry_box = barkot_entry_box();
+	let barcode_entry = barcode_entry();
+	let barcode_entry_label = barcode_entry_label();
+	let barcode_entry_box = barcode_entry_box();
 	let delete_item_button = delete_item_entry_button();
 
 	/* Connect the entry rows and the button with the signal functions. */
-	barkot_entry.connect_changed(barkot_callback);
+	barcode_entry.connect_changed(barcode_callback);
 	delete_item_button.connect_clicked(delete_item_entry_callback);
 
 	/* Put the boxed hierarcially. */
-	barkot_entry_box.append(&barkot_entry_label);
-	barkot_entry_box.append(&barkot_entry);
-	delete_item_box.append(&barkot_entry_box);
+	barcode_entry_box.append(&barcode_entry_label);
+	barcode_entry_box.append(&barcode_entry);
+	delete_item_box.append(&barcode_entry_box);
 	delete_item_box.append(&delete_item_button);
 
 	/* Create a new sub-window for this button. */
@@ -103,19 +103,19 @@ pub fn query_item_callback(_button: &Button)
 {
 	/* Create the required all UI widgets. */
 	let query_item_box = query_item_box();
-	let barkot_entry = barkot_entry();
-	let barkot_entry_label = barkot_entry_label();
-	let barkot_entry_box = barkot_entry_box();
+	let barcode_entry = barcode_entry();
+	let barcode_entry_label = barcode_entry_label();
+	let barcode_entry_box = barcode_entry_box();
 	let query_item_button = query_item_entry_button();
 
 	/* Connect the entry rows and the button with the signal functions. */
-	barkot_entry.connect_changed(barkot_callback);
+	barcode_entry.connect_changed(barcode_callback);
 	query_item_button.connect_clicked(query_item_entry_callback);
 
 	/* Put the boxed hierarcially. */
-	barkot_entry_box.append(&barkot_entry_label);
-	barkot_entry_box.append(&barkot_entry);
-	query_item_box.append(&barkot_entry_box);
+	barcode_entry_box.append(&barcode_entry_label);
+	barcode_entry_box.append(&barcode_entry);
+	query_item_box.append(&barcode_entry_box);
 	query_item_box.append(&query_item_button);
 
 	/* Create a new sub-window for this button. */
@@ -154,10 +154,10 @@ pub fn show_items_callback(_button: &Button)
 
 	/* Add the columns into that column view area. */
 	add_column(&view, "Item Name", |s| s.item_name.clone());
-	add_column(&view, "Barkot", |s| s.barkot.to_string());
-	add_column(&view, "Price per Item", |s| format!("{:.4}", s.price_per_item));
+	add_column(&view, "Barcode", |s| s.barcode.to_string());
+	add_column(&view, "Price per Item (TL)", |s| format!("{:.4}", s.price_per_item));
 	add_column(&view, "Total Item", |s| s.total_item.to_string());
-	add_column(&view, "Total Price", |s| format!("{:.4}", s.total_price));
+	add_column(&view, "Total Price (TL)", |s| format!("{:.4}", s.total_price));
 	add_column(&view, "Date", |s| s.date.clone());
 
 	/* Create the scrollable area to show the all items and its properties. */
@@ -178,6 +178,8 @@ pub fn show_items_callback(_button: &Button)
 
 /*************************************************************************************************/
 /*************************************************************************************************/
+/*************************************************************************************************/
+/*************************************************************************************************/
 
 /**
  * Define the 'Add/Update Item' entry button callback.
@@ -190,33 +192,33 @@ fn add_item_entry_callback(button: &Button)
 	let message;
 
 	/* Alert dialog if the any item property is invalid for the database. */
-	if s.item_name.is_empty() || s.barkot == 0 || s.price_per_item == 0.0 ||
+	if s.item_name.is_empty() || s.barcode.is_empty() || s.price_per_item == 0.0 ||
 	   s.total_item == 0 || s.date.is_empty()
 	{
 		alert_dialog(window.as_ref(), "\nTyped the incorrect or missing user input/s.\n");
 	}
 	else
 	{
-		/* If the item is currently in the database (according to the barkot no), 
+		/* If the item is currently in the database (according to the barcode no), 
 		   just update the item properties... */
-		if db_is_barkot(&conn, s.barkot)
+		if db_is_barcode(&conn, &s.barcode)
 		{
 			message = "The item updated in the database which have the following properties:";
-			db_set_item_name(&conn, s.item_name, s.barkot);
-			db_set_price_per_item(&conn, s.price_per_item, s.barkot);
-			db_set_total_item(&conn, s.total_item, s.barkot);
-			db_set_total_price(&conn, s.barkot);
-			db_set_date(&conn, s.date, s.barkot);
+			db_set_item_name(&conn, &s.item_name, &s.barcode);
+			db_set_price_per_item(&conn, s.price_per_item, &s.barcode);
+			db_set_total_item(&conn, s.total_item, &s.barcode);
+			db_set_total_price(&conn, &s.barcode);
+			db_set_date(&conn, &s.date, &s.barcode);
 		}
 		/* If it is not in there, add it as a new item into the database. */
 		else
 		{
 			message = "The new item added to the database which have the following properties:";
-			db_add(&conn, s.item_name, s.barkot, s.price_per_item, s.total_item, s.date);
+			db_add(&conn, &s.item_name, &s.barcode, s.price_per_item, s.total_item, &s.date);
 		}
 		/* Put the informative item window that shows the recored item entity. */
 		alert_dialog(window.as_ref(),
-			format!("{}\n\n{}", message, item_string_from_db(&conn, s.barkot)).as_str());
+			format!("{}\n\n{}", message, item_string_from_db(&conn, &s.barcode)).as_str());
 
 		/* Close the open database connections. */
 		db_close(conn);
@@ -233,18 +235,18 @@ pub fn delete_item_entry_callback(button: &Button)
 	let window = button.root().and_downcast::<Window>(); /* get the parent window */
 	let message = "The item deleted from the database which have the following properties:";
 
-	/* Check the existance of the barkot... */
-	if !db_is_barkot(&conn, s.barkot)
+	/* Check the existance of the barcode... */
+	if !db_is_barcode(&conn, &s.barcode)
 	{
-		alert_dialog(window.as_ref(), "\nTyped the incorrect barkot number.\n");
+		alert_dialog(window.as_ref(), "\nTyped the incorrect barcode.\n");
 	}
 	/* If exists, delete its row from the database. */
 	else
 	{
 		alert_dialog(window.as_ref(),
-			format!("{}\n\n{}", message, item_string_from_db(&conn, s.barkot)).as_str());
+			format!("{}\n\n{}", message, item_string_from_db(&conn, &s.barcode)).as_str());
 
-		db_delete(&conn, s.barkot);
+		db_delete(&conn, &s.barcode);
 	}
 	/* Close the database connection. */
 	db_close(conn);
@@ -260,15 +262,15 @@ pub fn query_item_entry_callback(button: &Button)
 	let window = button.root().and_downcast::<Window>(); /* get the parent window */
 	let message = "The item queried from the database which have the following properties:";
 
-	/* Check the existance of the barkot... */
-	if !db_is_barkot(&conn, s.barkot)
+	/* Check the existance of the barcode... */
+	if !db_is_barcode(&conn, &s.barcode)
 	{
-		alert_dialog(window.as_ref(), "\nTyped the incorrect barkot number.\n");
+		alert_dialog(window.as_ref(), "\nTyped the incorrect barcode.\n");
 	}
 	else
 	{
 		alert_dialog(window.as_ref(),
-			format!("{}\n\n{}", message, item_string_from_db(&conn, s.barkot)).as_str());
+			format!("{}\n\n{}", message, item_string_from_db(&conn, &s.barcode)).as_str());
 	}
 	/* Close the database connection. */
 	db_close(conn);

@@ -15,23 +15,12 @@ pub fn item_name_callback(entry: &Entry)
 }
 
 /**
- * Define the 'Barkot' property callback.
+ * Define the 'Barcode' property callback.
  */
-pub fn barkot_callback(entry: &Entry)
+pub fn barcode_callback(entry: &Entry)
 {
-	let text = entry.text().to_string();
-	let mut barkot = 0;
-
-	if text != ""
-	{
-		match text.parse::<u32>()
-		{
-			Ok(value) => barkot = value,
-			Err(_err) => ()
-		}
-	}
 	/* Mutable static accessing is UNSAFE operation. */
-	unsafe { BARKOT_VALUE = barkot; }
+	unsafe { BARCODE_VALUE = entry.text().to_string(); }
 }
 
 /**

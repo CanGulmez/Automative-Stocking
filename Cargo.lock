@@ -3,14 +3,6 @@
 version = 4
 
 [[package]]
-name = "Stocking"
-version = "0.1.0"
-dependencies = [
- "gtk4",
- "rusqlite",
-]
-
-[[package]]
 name = "autocfg"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -633,6 +625,14 @@ checksum = "a6cd504cecbfe7eef649988840f9a6cb768d11085efec138f8e99f160632d867"
 dependencies = [
  "cc",
  "rsqlite-vfs",
+]
+
+[[package]]
+name = "stocking"
+version = "1.0.0"
+dependencies = [
+ "gtk4",
+ "rusqlite",
 ]
 
 [[package]]

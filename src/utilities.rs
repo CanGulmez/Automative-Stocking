@@ -8,13 +8,28 @@ use std::ptr::*;
 use rusqlite::*;
 
 /**
+ * Get the absolute path of the database connection.
+ */
+pub fn get_db_path(name: &str) -> String
+{
+	let path_buf = std::fs::canonicalize(name).unwrap();
+	let path = path_buf.to_str();
+
+	match path
+	{
+		Some(abspath) => abspath.to_string(),
+		None => String::from(".")
+	}
+}
+
+/**
  * Create the 'Stocking' struct from the global property values.
  */
 pub fn stocking_from_global() -> Stocking
 {
 	Stocking {
 		item_name: unsafe { (*addr_of!(ITEM_NAME_VALUE)).clone() },
-		barkot: unsafe { BARKOT_VALUE },
+		barcode: unsafe { (*addr_of!(BARCODE_VALUE)).clone() },
 		price_per_item: unsafe { PRICE_PER_ITEM_VALUE },
 		total_item: unsafe { TOTAL_ITEM_VALUE },
 		total_price: unsafe { TOTAL_PRICE_VALUE },
@@ -25,15 +40,15 @@ pub fn stocking_from_global() -> Stocking
 /**
  * Create the 'Stocking' struct from the database.
  */
-pub fn stocking_from_db(conn: &Connection, barkot: u32) -> Stocking
+pub fn stocking_from_db(conn: &Connection, barcode: &String) -> Stocking
 {
 	Stocking {
-		item_name: db_get_item_name(conn, barkot),
-		barkot: barkot,
-		price_per_item: db_get_price_per_item(conn, barkot),
-		total_item: db_get_total_item(conn, barkot),
-		total_price: db_get_total_price(conn, barkot),
-		date: db_get_date(conn, barkot)
+		item_name: db_get_item_name(conn, barcode),
+		barcode: barcode.clone(),
+		price_per_item: db_get_price_per_item(conn, barcode),
+		total_item: db_get_total_item(conn, barcode),
+		total_price: db_get_total_price(conn, barcode),
+		date: db_get_date(conn, barcode)
 	}
 }
 
@@ -43,20 +58,20 @@ pub fn stocking_from_db(conn: &Connection, barkot: u32) -> Stocking
 pub fn item_string_from_global(s: &Stocking) -> String
 {
 	format!(
-		"Item name:\t {}\nBarkot:\t\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\nDate:\t\t {}\n",
-		s.item_name, s.barkot, s.price_per_item, s.total_item, s.total_price, s.date)
+		"Item name:\t {}\nBarcode:\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\nDate:\t\t {}\n",
+		s.item_name, s.barcode, s.price_per_item, s.total_item, s.total_price, s.date)
 }
 
 /**
  * Print the item properties of database
  */
-pub fn item_string_from_db(conn: &Connection, barkot: u32) -> String
+pub fn item_string_from_db(conn: &Connection, barcode: &String) -> String
 {
-	let s = stocking_from_db(conn, barkot);
+	let s = stocking_from_db(conn, barcode);
 
 	format!(
-		"Item name:\t {}\nBarkot:\t\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\nDate:\t\t {}\n",
-		s.item_name, s.barkot, s.price_per_item, s.total_item, s.total_price, s.date)
+		"Item name:\t {}\nBarcode:\t {}\nPrice per item:\t {} TL\nTotal item:\t {}\nTotal price:\t {} TL\nDate:\t\t {}\n",
+		s.item_name, s.barcode, s.price_per_item, s.total_item, s.total_price, s.date)
 }
 
 /**

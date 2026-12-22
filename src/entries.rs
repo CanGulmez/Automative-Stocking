@@ -15,9 +15,9 @@ fn __entry(placeholder: &str) -> Entry
 }
 
 /**
- * Create the barkot entry.
+ * Create the barcode entry.
  */
-pub fn barkot_entry() -> Entry
+pub fn barcode_entry() -> Entry
 {
 	__entry("e.g. 123456")
 }

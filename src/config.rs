@@ -1,8 +1,8 @@
-#![allow(unused)]
-
 /**
  * The definitions and configurations of the application
  */
+
+use crate::*;
 
 /* Application ID */
 pub const APP_ID: &str = "org.gtk_rs.AutomativeStocking";
@@ -34,11 +34,11 @@ pub const BUTTON_WIDTH: i32 = 150;
 pub const VOID_BOX_MIN_HEIGHT: i32 = 200;
 
 /* Definitions for database connection */
-pub const DB_PATH: &str = "db/stocking.db";
+pub const DB_PATH: &str = "/home/can/MyDrive/projects/Stocking/db/stocking.db";
 
 /* Database property global values */
 pub static mut ITEM_NAME_VALUE: String = String::new();
-pub static mut BARKOT_VALUE: u32 = 0;
+pub static mut BARCODE_VALUE: String = String::new();
 pub static mut PRICE_PER_ITEM_VALUE: f32 = 0.0;
 pub static mut TOTAL_ITEM_VALUE: u32 = 0;
 pub static mut TOTAL_PRICE_VALUE: f32 = 0.0;
@@ -48,7 +48,7 @@ pub static mut DATE_VALUE: String = String::new();
 pub struct Stocking
 {
 	pub item_name: String,
-	pub barkot: u32,
+	pub barcode: String,
 	pub price_per_item: f32,
 	pub total_item: u32,
 	pub total_price: f32,
